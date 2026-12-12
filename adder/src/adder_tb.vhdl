@@ -31,11 +31,21 @@ begin
 		 );
 	process is
 	begin
-		while unsigned(A_tb) /= "1111" loop
-			wait for 10 ns;
-			A_tb <= std_logic_vector(unsigned(A_tb) + 1);
-			B_tb <= std_logic_vector(unsigned(B_tb) + 1);
+		for c in 0 to 1 loop
+			for a in 0 to 15 loop
+				for b in 0 to 15 loop
+					A_tb <= std_logic_vector(to_unsigned(a, A_tb'length));
+					B_tb <= std_logic_vector(to_unsigned(b, B_tb'length));
+					Cin_tb <= std_logic(to_unsigned(c,1)(0));
+					wait for 10 ns;
+					assert unsigned(Cout_tb & res_tb) = a + b + c
+						report integer'image(a) & " + " & integer'image(b) & " + " & integer'image(c)
+						     & " gave " & integer'image(to_integer(unsigned(Cout_tb & res_tb)))
+						severity error;
+				end loop;
+			end loop;
 		end loop;
+		report "Finished simulating";
 		wait;
 	end process;
 end arch;
