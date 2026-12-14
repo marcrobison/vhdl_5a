@@ -1,0 +1,5 @@
+standard = "1993"
+preferred_case = "lower"
+
+[libraries]
+defaultlib.files = ["src/**/*.vhdl"]
