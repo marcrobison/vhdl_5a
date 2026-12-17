@@ -22,19 +22,28 @@ begin
 
 	process
 	begin
-		for rst_n in std_logic range '0' to '1' loop
-			for x_loop in 0 to 2**x'length - 1 loop
-				for y_loop in 0 to 2**y'length - 1 loop
-					if rst_n = '1' then
-						assert o = x_loop * y_loop
-						report "acc = " & integer'image(to_integer(o)) & " with x = " & integer'image(x_loop) & " and y = " & integer'image(y_loop)
-						severity error;
-					end if;
-					clk <= not clk after 10 ns;
-	
+		for x_loop in 0 to 2**x'length-1 loop
+			x <= to_unsigned(x_loop, x'length);
+			for y_loop in 0 to 2**y'length-1 loop
+				rst_n <= '0';
+				y <= to_unsigned(y_loop, y'length);
+				wait for 10 ns;
+				rst_n <= '1';
+
+				for i in 0 to y_loop - 1 loop
+					clk <= '1';
+					wait for 10 ns;
+					clk <= '0';
+					wait for 10 ns;
 				end loop;
+
+				assert o = x_loop * y_loop
+				report "acc = " & integer'image(to_integer(o)) & " with x = " & integer'image(x_loop) & " and y = " & integer'image(y_loop)
+				severity error;
+				wait for 10 ns;
 			end loop;
 		end loop;
+	
 	wait;
 	end process;
 	
