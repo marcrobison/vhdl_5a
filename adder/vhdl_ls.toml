@@ -1,4 +1,5 @@
 standard = "1993"
+preferred_case = "lower"
 
 [libraries]
-files = ["src/**/*.vhdl"]
+defaultlib.files = ["src/**/*.vhdl"]
